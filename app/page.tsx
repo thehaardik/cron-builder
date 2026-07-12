@@ -22,7 +22,9 @@ function getNextRuns(cron: string, count: number = 5): string[] {
       const dowNum = checkDate.getDay();
 
       if (matchField(min, m) && matchField(hour, h) && matchField(day, d) && matchField(month, mon) && matchField(dow, dowNum)) {
-        runs.push(checkDate.toLocaleString());
+        const dateStr = `${checkDate.getFullYear()}-${String(checkDate.getMonth() + 1).padStart(2, '0')}-${String(checkDate.getDate()).padStart(2, '0')}`;
+        const timeStr = `${String(checkDate.getHours()).padStart(2, '0')}:${String(checkDate.getMinutes()).padStart(2, '0')}`;
+        runs.push(`${dateStr} ${timeStr}`);
       }
     }
     return runs;
